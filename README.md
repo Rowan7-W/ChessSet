@@ -1,1 +1,49 @@
 # ChessSet
+
+ChessSet is a documentation-first learning project for practicing disciplined
+agentic coding while designing a post-game, PGN-based longitudinal chess
+reflection tool for beginner and intermediate players.
+
+The intended product will help players examine recurring weaknesses across
+multiple completed games, connect conclusions to concrete game and position
+evidence, and identify a small number of actionable training priorities. PGN
+is the initial data input, not the product's main value.
+
+## Current status
+
+The repository currently contains project documentation only.
+
+No frontend framework, backend framework, runtime, database, or deployment
+platform has been selected. No product dependencies or product code have been
+added.
+
+Cross-game analysis, recurring-pattern detection, Stockfish integration,
+training recommendations, and longitudinal progress tracking are product
+direction only; none has been implemented.
+
+## Project goals
+
+- Learn a repeatable agentic coding workflow.
+- Turn product assumptions into explicit, reviewable documents.
+- Make architectural decisions incrementally.
+- Build the product through small, verifiable slices.
+- Keep the repository understandable as it grows.
+- Restrict analysis to completed, user-uploaded games and ground future
+  conclusions in structured data and specific game evidence.
+
+## Documentation
+
+- [`AGENTS.md`](AGENTS.md) — working rules for agents and contributors.
+- [`docs/product-brief.md`](docs/product-brief.md) — initial product direction,
+  scope, and open questions.
+- [`docs/decisions/`](docs/decisions/) — architectural decision records.
+- [`docs/decisions/001-pgn-first.md`](docs/decisions/001-pgn-first.md) —
+  proposed PGN-first direction.
+
+## Development
+
+Development tooling has not been selected yet.
+
+Before product code is introduced, the project should define its smallest
+useful multi-game reflection slice and its acceptance evidence. Technology
+choices should follow those requirements.
