@@ -13,9 +13,8 @@ is the initial data input, not the product's main value.
 
 The repository currently contains project documentation only.
 
-No frontend framework, backend framework, runtime, database, or deployment
-platform has been selected. No product dependencies or product code have been
-added.
+No frontend framework, backend framework, database, or deployment platform has
+been selected. No product dependencies or product code have been added.
 
 Cross-game analysis, recurring-pattern detection, Stockfish integration,
 training recommendations, and longitudinal progress tracking are product
@@ -43,6 +42,8 @@ has not started.
   and explicit exclusions.
 - [`docs/user-flow.md`](docs/user-flow.md) — approved first-time MVP journey,
   states, filtering behaviour, and recovery paths.
+- [`docs/roadmap.md`](docs/roadmap.md) — approved MVP vertical-slice sequence,
+  acceptance criteria, and scope coverage.
 - [`docs/decisions/`](docs/decisions/) — architectural decision records.
 - [`docs/decisions/001-pgn-first.md`](docs/decisions/001-pgn-first.md) —
   proposed PGN-first direction.
@@ -51,6 +52,10 @@ has not started.
 
 Development tooling has not been selected yet.
 
-The first MVP product boundary is defined in [`docs/mvp.md`](docs/mvp.md).
-Technology and implementation choices remain undecided and should follow that
-approved boundary.
+The first MVP product boundary is defined in [`docs/mvp.md`](docs/mvp.md), and
+its implementation order is defined in [`docs/roadmap.md`](docs/roadmap.md).
+Frontend and backend frameworks, packaging, storage, and deployment remain
+undecided. The approved analysis responsibilities use `python-chess` for PGN
+and board state, Stockfish for position evaluation, deterministic application
+logic for events and aggregation, and templates for explanations; no LLM API
+is required.

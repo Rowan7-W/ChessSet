@@ -46,10 +46,14 @@ The project will not yet decide:
 - whether original source text must be preserved byte-for-byte;
 - the user interface or application architecture;
 - the exact PGN feature subset and parsing behaviour;
-- the parsing library, Stockfish integration method, analysis budget, and
-  structured evidence model.
+- the Stockfish integration method, analysis budget, and structured evidence
+  model.
 
 Those choices require separate follow-up decisions before implementation.
+
+The approved Stage 1.4 responsibility boundary assigns PGN parsing, legal move
+validation, and board-state reconstruction to `python-chess`. This does not
+decide the exact supported PGN feature subset or source-preservation policy.
 
 ## Consequences
 
@@ -77,7 +81,8 @@ Those choices require separate follow-up decisions before implementation.
 ## Guardrails
 
 - Do not claim full PGN compatibility without explicit compatibility tests.
-- Define the supported subset before choosing a parser or implementing one.
+- Define and test the supported PGN subset before claiming compatibility or
+  implementing unsupported parsing behaviour.
 - Preserve unsupported data when practical; otherwise surface the limitation.
 - Keep interchange-format decisions separate from internal storage decisions.
 - Use representative examples, including malformed input, during design.
