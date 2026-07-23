@@ -2,7 +2,7 @@
 
 ## Status
 
-Approved — Stage 1.2
+Approved — Stage 1.2; Rapid grouping refined in Stage 1.3
 
 ## Validation goal
 
@@ -18,16 +18,16 @@ do not by themselves validate the product hypothesis.
 
 ## MVP definition
 
-A user uploads PGN containing multiple completed games from one supported
-Rapid time control and identifies their player name. The product validates and
-filters the games, performs limited post-game Stockfish analysis, and applies
-one deterministic detector. It produces at most one prioritised recurring
-finding, supported by positions from multiple games, which the user can inspect
-on a board with the relevant move context. A deterministic template explains
-the observed pattern and states one concrete practice priority. If the sample
-or evidence is insufficient, the product explains why and does not manufacture
-a conclusion. The MVP has no accounts, long-term persistence, platform sync,
-or LLM dependency.
+A user uploads PGN containing multiple completed Rapid games and identifies
+their player name. The product validates and filters the games, performs
+limited post-game Stockfish analysis, and applies one deterministic detector.
+It produces at most one prioritised recurring finding, supported by positions
+from multiple games, which the user can inspect on a board with the relevant
+move context. A deterministic template explains the observed pattern and
+states one concrete practice priority. If the sample or evidence is
+insufficient, the product explains why and does not manufacture a conclusion.
+The MVP has no accounts, long-term persistence, platform sync, or LLM
+dependency.
 
 ## Must Have
 
@@ -54,12 +54,17 @@ misleading personal finding.
 
 - Analyse completed games only.
 - Support `10+0`, `10+5`, and `15+10` as the initial Rapid controls.
-- Use only one exact time control in a single analysis.
+- Allow those supported Rapid controls to appear together in one analysis.
+- Preserve and show the exact time-control composition of the sample.
+- Exclude Bullet, Blitz, Classical, and unknown time controls with visible
+  reasons.
 - Require 10–20 eligible games.
 - Show how many games were accepted and excluded, with reasons.
 
-These boundaries make the sample more comparable and keep analysis time and
-evidence review manageable.
+Combining the supported Rapid controls reduces onboarding and sample-selection
+friction. It is an MVP hypothesis, not a claim that the controls are
+analytically equivalent. The detector must not make time-pressure conclusions
+from the mixed sample.
 
 ### Limited Stockfish post-game analysis
 
@@ -193,9 +198,12 @@ These are approved MVP limits and working product assumptions, not claims that
 ### Time controls
 
 - Initially supported: `10+0`, `10+5`, and `15+10`.
-- Each analysis uses one exact time control.
+- The supported Rapid controls may be combined in one analysis.
+- Preserve and disclose the number of games from each exact time control.
 - Rapid, Blitz, Bullet, and Classical games are never combined.
-- Different Rapid controls are not treated as analytically interchangeable.
+- Non-Rapid and unknown time controls are automatically excluded and reported.
+- Mixed Rapid analysis is a working MVP assumption, not a claim that different
+  Rapid controls are analytically interchangeable.
 
 ### Clock information
 
@@ -222,7 +230,7 @@ These are approved MVP limits and working product assumptions, not claims that
 - unfinished games, unknown results, and aborted games;
 - games where the target player cannot be identified;
 - games with an unknown or unsupported time control;
-- games outside the selected exact Rapid control;
+- Bullet, Blitz, Classical, and other unsupported time controls;
 - games ending before 10 full moves;
 - duplicate games; and
 - non-standard chess variants.
@@ -257,10 +265,12 @@ The MVP is stateless from the user's perspective:
   analysis; and
 - the user must not be promised saved history or progress tracking.
 
-The exact temporary retention mechanism and duration require a later technical
-and privacy decision. Long-term persistence would add account security, data
-deletion, access control, and privacy obligations before their product value is
-validated.
+The approved user flow allows temporary PGN, progress, and result data to
+support same-browser refresh recovery for up to one hour. No permanent history
+is created. The deletion, cancellation, and recovery behaviour must be
+technically verified before the product makes those disclosures to users.
+Long-term persistence would add account security, data deletion, access
+control, and privacy obligations before their product value is validated.
 
 ## Explanation policy
 
@@ -379,6 +389,8 @@ The following remain hypotheses even though the MVP boundary is approved:
   recurring pattern;
 - the first detector can achieve an acceptable false-positive rate;
 - users can obtain PGN with reliable time-control metadata;
+- combining the supported Rapid controls does not make the first detector
+  misleading;
 - users will wait for the required Stockfish analysis;
 - a rule-based practice priority is specific enough to guide action; and
 - the proposed validation thresholds distinguish useful results from polite

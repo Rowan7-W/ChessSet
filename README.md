@@ -41,6 +41,8 @@ has not started.
   scope, and open questions.
 - [`docs/mvp.md`](docs/mvp.md) — approved first-MVP boundary, validation goal,
   and explicit exclusions.
+- [`docs/user-flow.md`](docs/user-flow.md) — approved first-time MVP journey,
+  states, filtering behaviour, and recovery paths.
 - [`docs/decisions/`](docs/decisions/) — architectural decision records.
 - [`docs/decisions/001-pgn-first.md`](docs/decisions/001-pgn-first.md) —
   proposed PGN-first direction.

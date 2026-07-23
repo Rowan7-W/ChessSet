@@ -168,14 +168,15 @@ users may not have enough comparable games for longitudinal analysis.
 
 ### Rapid time controls
 
-`10+0`, `10+5`, and `15+10` may all be labelled Rapid, but the initial product
-must not assume that they are analytically equivalent. Increment and total
-thinking time may materially affect late-game decisions and the interpretation
-of mistakes.
+`10+0`, `10+5`, and `15+10` are the supported Rapid controls for the approved
+MVP and may appear together in one analysis. The product preserves and shows
+the exact composition of the sample while automatically excluding Bullet,
+Blitz, Classical, and unknown time controls.
 
-For the approved MVP, all three may be accepted, but each analysis uses only
-one exact time control. Whether a later product can combine them remains an
-open product and data question.
+Combining the supported Rapid controls is an onboarding and sample-selection
+simplification to validate. It does not establish that they are analytically
+equivalent. Increment and total thinking time may affect late-game decisions,
+so the first detector must not infer time pressure from the mixed sample.
 
 Relevant PGN evidence may include:
 
@@ -275,7 +276,7 @@ before automated analysis exists.
 - Important findings require structured data and concrete game and position
   evidence.
 - The approved MVP boundary is defined in `docs/mvp.md`: it uses 10–20 games
-  from one exact supported Rapid control, one repeated immediate material-loss
+  across the supported Rapid controls, one repeated immediate material-loss
   detector, limited Stockfish post-game analysis, deterministic explanations,
   and no user account or long-term persistence.
 - The project remains documentation-only; no product capability has been
@@ -308,8 +309,10 @@ before automated analysis exists.
    conclusion?
 6. How complete and reliable are time-control and clock annotations in
    user-supplied PGN files?
-7. How can supported chess findings be mapped to training priorities without
+7. Does combining `10+0`, `10+5`, and `15+10` materially change detector
+   precision or user trust?
+8. How can supported chess findings be mapped to training priorities without
    making causal or psychological claims?
-8. Do users change their intended practice after seeing the result?
-9. What later evidence would distinguish improvement from variation between
+9. Do users change their intended practice after seeing the result?
+10. What later evidence would distinguish improvement from variation between
     game samples?
