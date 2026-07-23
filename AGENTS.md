@@ -48,6 +48,7 @@ are not required by the current product brief.
 
 - `README.md` is the project entry point.
 - `docs/product-brief.md` describes the product direction and scope.
+- `docs/mvp.md` defines the approved MVP boundary and stopping point.
 - `docs/decisions/` contains architectural decision records.
 - Product code and its structure will be introduced only after the relevant
   decisions have been made.
@@ -75,6 +76,8 @@ At this stage:
 - No product code exists yet.
 - PGN-first is a proposed product and data-direction decision; see
   `docs/decisions/001-pgn-first.md`.
+- The approved first-MVP scope is defined in `docs/mvp.md`; Later items and
+  explicit non-goals must not silently move into Must Have.
 - No analysis capability, recurring-pattern detection, Stockfish integration,
   or progress tracking has been implemented.
 

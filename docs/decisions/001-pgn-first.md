@@ -32,8 +32,8 @@ ChessSet proposes treating user-uploaded PGN files as the MVP data source and
 first supported interchange format. PGN will supply multiple completed games
 for cross-game analysis; it will not define the product's main value.
 
-Early product slices should use concrete PGN examples as inputs, outputs, or
-acceptance fixtures where appropriate.
+MVP acceptance examples should use concrete PGN games as inputs and evidence
+fixtures where appropriate.
 
 The MVP will remain platform-independent and restricted to post-game analysis.
 It will not scrape Chess.com, access platform accounts or credentials, depend
@@ -45,7 +45,7 @@ The project will not yet decide:
 - the persistence format;
 - whether original source text must be preserved byte-for-byte;
 - the user interface or application architecture;
-- the exact subset of PGN supported by the first implementation;
+- the exact PGN feature subset and parsing behaviour;
 - the parsing library, Stockfish integration method, analysis budget, and
   structured evidence model.
 
@@ -115,11 +115,14 @@ the cross-game reflection hypothesis has been validated.
 
 ## Follow-up decisions
 
+The approved product-level MVP boundaries, including the first detector,
+sample limits, supported Rapid controls, session model, and explanation policy,
+are defined in `docs/mvp.md`.
+
 Before implementation, decide:
 
-1. The first class of recurring weakness to detect.
-2. The initial supported PGN subset.
-3. The evidence and confidence rules for analytical claims.
-4. Whether exact source preservation is required.
-5. The first slice's input, output, and acceptance examples.
-6. The Stockfish analysis budget and integration approach.
+1. Whether exact PGN source preservation is required.
+2. The exact PGN feature subset and parsing behaviour.
+3. The Stockfish analysis budget and integration approach.
+4. The structured evidence representation and validated detector thresholds.
+5. The technical acceptance fixtures needed to verify those choices.

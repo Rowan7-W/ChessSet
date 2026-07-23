@@ -100,8 +100,9 @@ statistics, or PGN management.
 Beginner and intermediate online players who primarily play Rapid, already
 review games individually, and lack regular coaching will make clearer
 training decisions after seeing an evidence-backed cross-game analysis,
-because they can recognise one or two recurring, high-priority weaknesses in
-linked positions and identify what to practise next.
+because they can recognise a small number of recurring, high-priority
+weaknesses in linked positions and identify what to practise next. The approved
+MVP tests the smallest version of this hypothesis with at most one finding.
 
 This hypothesis is stronger than asking whether users merely find a report
 interesting. It requires the findings to be recognisable, understandable,
@@ -172,9 +173,9 @@ must not assume that they are analytically equivalent. Increment and total
 thinking time may materially affect late-game decisions and the interpretation
 of mistakes.
 
-They may be studied under the same broad product category while retaining the
-exact time control and examining results separately. Whether they can be
-combined in one analysis remains an open product and data question.
+For the approved MVP, all three may be accepted, but each analysis uses only
+one exact time control. Whether a later product can combine them remains an
+open product and data question.
 
 Relevant PGN evidence may include:
 
@@ -273,6 +274,10 @@ before automated analysis exists.
   an existing single-game review habit and no regular coach.
 - Important findings require structured data and concrete game and position
   evidence.
+- The approved MVP boundary is defined in `docs/mvp.md`: it uses 10–20 games
+  from one exact supported Rapid control, one repeated immediate material-loss
+  detector, limited Stockfish post-game analysis, deterministic explanations,
+  and no user account or long-term persistence.
 - The project remains documentation-only; no product capability has been
   implemented.
 
@@ -283,8 +288,9 @@ before automated analysis exists.
   reflection.
 - Recurring patterns can be defined narrowly enough to be reproducible and
   useful.
-- One or two supported priorities are more actionable than a long list of
-  isolated engine observations.
+- One supported priority is sufficient to test whether prioritisation is more
+  actionable than a long list of isolated engine observations; later versions
+  may present more.
 - Users will trust conclusions when they can inspect the underlying positions
   and reasoning.
 - The result will meaningfully focus what users practise next.
@@ -294,18 +300,16 @@ before automated analysis exists.
 1. What skill or rating range best identifies the initial user in practice?
 2. How do target users currently connect individual reviews and choose what to
    practise?
-3. How many comparable games can they reasonably provide?
-4. What is a sufficiently narrow, observable definition of a recurring
-   weakness?
-5. What evidence and confidence rules are required before describing a pattern
-   as recurring?
-6. How should opportunities, counterexamples, and missing data affect a
+3. Are the approved 10–20 game sample and three-game evidence boundary useful
+   and practical for target users?
+4. Can the repeated immediate material-loss detector reach an acceptable
+   false-positive rate?
+5. How should opportunities, counterexamples, and missing data affect a
    conclusion?
-7. Should `10+0`, `10+5`, and `15+10` be analysed separately?
-8. How complete and reliable are time-control and clock annotations in
+6. How complete and reliable are time-control and clock annotations in
    user-supplied PGN files?
-9. How can supported chess findings be mapped to training priorities without
+7. How can supported chess findings be mapped to training priorities without
    making causal or psychological claims?
-10. Do users change their intended practice after seeing the result?
-11. What later evidence would distinguish improvement from variation between
+8. Do users change their intended practice after seeing the result?
+9. What later evidence would distinguish improvement from variation between
     game samples?

@@ -21,6 +21,9 @@ Cross-game analysis, recurring-pattern detection, Stockfish integration,
 training recommendations, and longitudinal progress tracking are product
 direction only; none has been implemented.
 
+The first MVP boundary has been approved and documented, but implementation
+has not started.
+
 ## Project goals
 
 - Learn a repeatable agentic coding workflow.
@@ -36,6 +39,8 @@ direction only; none has been implemented.
 - [`AGENTS.md`](AGENTS.md) — working rules for agents and contributors.
 - [`docs/product-brief.md`](docs/product-brief.md) — initial product direction,
   scope, and open questions.
+- [`docs/mvp.md`](docs/mvp.md) — approved first-MVP boundary, validation goal,
+  and explicit exclusions.
 - [`docs/decisions/`](docs/decisions/) — architectural decision records.
 - [`docs/decisions/001-pgn-first.md`](docs/decisions/001-pgn-first.md) —
   proposed PGN-first direction.
@@ -44,6 +49,6 @@ direction only; none has been implemented.
 
 Development tooling has not been selected yet.
 
-Before product code is introduced, the project should define its smallest
-useful multi-game reflection slice and its acceptance evidence. Technology
-choices should follow those requirements.
+The first MVP product boundary is defined in [`docs/mvp.md`](docs/mvp.md).
+Technology and implementation choices remain undecided and should follow that
+approved boundary.
