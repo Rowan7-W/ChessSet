@@ -74,8 +74,10 @@ At this stage:
 - No frontend or backend framework has been selected.
 - No product dependencies have been installed.
 - No product code exists yet.
-- PGN-first is a proposed product and data-direction decision; see
+- PGN-first is an accepted product and data-direction decision; see
   `docs/decisions/001-pgn-first.md`.
+- `python-chess` is a candidate PGN parsing library, pending confirmation in
+  the minimal technical-decision stage.
 - The approved first-MVP scope is defined in `docs/mvp.md`; Later items and
   explicit non-goals must not silently move into Must Have.
 - No analysis capability, recurring-pattern detection, Stockfish integration,

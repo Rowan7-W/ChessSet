@@ -46,7 +46,7 @@ has not started.
   acceptance criteria, and scope coverage.
 - [`docs/decisions/`](docs/decisions/) — architectural decision records.
 - [`docs/decisions/001-pgn-first.md`](docs/decisions/001-pgn-first.md) —
-  proposed PGN-first direction.
+  accepted PGN-first direction.
 
 ## Development
 
@@ -55,7 +55,8 @@ Development tooling has not been selected yet.
 The first MVP product boundary is defined in [`docs/mvp.md`](docs/mvp.md), and
 its implementation order is defined in [`docs/roadmap.md`](docs/roadmap.md).
 Frontend and backend frameworks, packaging, storage, and deployment remain
-undecided. The approved analysis responsibilities use `python-chess` for PGN
-and board state, Stockfish for position evaluation, deterministic application
-logic for events and aggregation, and templates for explanations; no LLM API
-is required.
+undecided. The approved responsibility boundaries assign PGN parsing and board
+state to a chess library, Stockfish evaluation to the engine, event extraction
+and aggregation to deterministic application logic, and explanations to
+templates; no LLM API is required. `python-chess` is the current PGN-library
+candidate and awaits confirmation in the minimal technical-decision stage.

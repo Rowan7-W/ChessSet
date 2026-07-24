@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -28,7 +28,7 @@ the first product must be a full game database.
 
 ## Decision
 
-ChessSet proposes treating user-uploaded PGN files as the MVP data source and
+ChessSet will treat user-uploaded PGN files as the MVP data source and
 first supported interchange format. PGN will supply multiple completed games
 for cross-game analysis; it will not define the product's main value.
 
@@ -52,8 +52,11 @@ The project will not yet decide:
 Those choices require separate follow-up decisions before implementation.
 
 The approved Stage 1.4 responsibility boundary assigns PGN parsing, legal move
-validation, and board-state reconstruction to `python-chess`. This does not
-decide the exact supported PGN feature subset or source-preservation policy.
+validation, and board-state reconstruction to a dedicated chess library.
+`python-chess` is the current candidate, but the library choice remains
+unconfirmed until the minimal technical-decision stage. This decision does not
+select that library, the exact supported PGN feature subset, or the
+source-preservation policy.
 
 ## Consequences
 
@@ -127,7 +130,7 @@ are defined in `docs/mvp.md`.
 Before implementation, decide:
 
 1. Whether exact PGN source preservation is required.
-2. The exact PGN feature subset and parsing behaviour.
+2. The PGN parsing library, supported feature subset, and parsing behaviour.
 3. The Stockfish analysis budget and integration approach.
 4. The structured evidence representation and validated detector thresholds.
 5. The technical acceptance fixtures needed to verify those choices.

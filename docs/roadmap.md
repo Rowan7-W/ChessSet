@@ -24,8 +24,9 @@ approved scope change.
 
 The approved MVP analysis responsibilities are:
 
-- `python-chess` parses PGN, validates legal move sequences, and reconstructs
-  board state.
+- A dedicated chess library parses PGN, validates legal move sequences, and
+  reconstructs board state. `python-chess` is the current candidate, pending
+  confirmation in the minimal technical-decision stage.
 - Stockfish evaluates individual positions and move consequences after games
   have ended.
 - Deterministic application logic extracts material-loss events, aggregates
@@ -71,7 +72,8 @@ speculative infrastructure.
 - A minimal landing and PGN upload state.
 - Brief text stating that only completed games are analysed.
 - One multi-game `.pgn` or multiple `.pgn` files in one upload batch.
-- PGN parsing and board reconstruction with `python-chess`.
+- PGN parsing and board reconstruction with the library confirmed in the
+  minimal technical-decision stage.
 - Basic headers when present: White, Black, Result, Date, TimeControl, and
   Variant.
 - Parsed-game count and unreadable-entry count.
@@ -133,8 +135,8 @@ The parsing summary expands into a general PGN collection or editing tool.
 ### Learning objective
 
 Understand the smallest runnable and testable product loop, the difference
-between a PGN file and its game records, and how `python-chess` represents legal
-games and board state.
+between a PGN file and its game records, and how the selected chess library
+represents legal games and board state.
 
 ## Slice 2: Confirm the player and review the eligible Rapid sample
 
@@ -730,7 +732,7 @@ product correctness.
 | Enabling work | Placement |
 | --- | --- |
 | Minimal project skeleton, run command, test entry, health diagnostic | Slice 1 |
-| PGN fixtures and `python-chess` parsing helpers | Slice 1, expanded only when required |
+| PGN fixtures and parsing helpers for the selected library | Slice 1, expanded only when required |
 | Parsed-game representation | Slice 1 |
 | Player and eligible-sample representation | Slice 2 |
 | Board-position mapping | Automated in Slice 1; first visible use in Slice 3 |
@@ -808,8 +810,9 @@ The following remain outside all approved slices:
   review and test boundaries.
 - Deferring one-hour session recovery to Slice 8 will not block earlier engine
   and batch learning.
-- `python-chess` can parse and reconstruct the approved PGN subset; the exact
-  supported feature boundary still requires explicit fixtures.
+- `python-chess` is a viable candidate for parsing and reconstructing the
+  approved PGN subset; the library choice and exact supported feature boundary
+  still require the minimal technical decision and explicit fixtures.
 - Stockfish can analyse the approved sample within a user-acceptable wait; the
   actual analysis budget remains to be validated.
 - Mixed supported Rapid controls do not make the first detector misleading.
